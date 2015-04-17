@@ -1,0 +1,4 @@
+name = Override Node Options for Organic Groups
+core = 7.x
+dependencies[] = override_node_options
+dependencies[] = og
