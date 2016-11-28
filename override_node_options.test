@@ -160,7 +160,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
   /**
    * Ensure that the node created date does not change when the node is edited.
    */
-  public function testNodeCreateDateDoesNotChange() {
+  public function testNodeCreatedDateDoesNotChange() {
     $this->drupalLogin(
       $this->drupalCreateUser(array('edit any page content'))
     );
