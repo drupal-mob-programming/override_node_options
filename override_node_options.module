@@ -118,28 +118,8 @@ function override_node_options_form_alter(&$form, &$form_state, $form_id) {
       $form['comment_settings']['#access'] |= user_access(sprintf('override %s comment setting option', $node->type));
     }
 
-    // @todo Remove when http://drupal.org/node/683630 is fixed.
-    if ($form['author']['name']['#access']) {
-      $form['#submit'][] = 'override_node_options_submit_node';
-    }
-
     if (!empty($form['#node_edit_form']) && !user_access('administer nodes')) {
       $form['author']['#attached']['js'][1]['data']['anonymous'] = $form['author']['name']['#default_value'];
     }
-  }
-}
-
-/**
- * Perform additional node form submission processing normally skipped by core.
- *
- * @todo Remove when http://drupal.org/node/683630 is fixed.
- */
-function override_node_options_submit_node($form, &$form_state) {
-  // Populate the "authored by" field.
-  if ($account = user_load_by_name($form_state['values']['name'])) {
-    $form_state['values']['uid'] = $account->uid;
-  }
-  else {
-    $form_state['values']['uid'] = 0;
   }
 }
