@@ -2,6 +2,8 @@
 
 /**
  * @file
+ * Main module file for override_node_options.
+ *
  * Allow users to override the default publishing options for nodes they can
  * edit without giving them the 'administer nodes' permission.
  */
