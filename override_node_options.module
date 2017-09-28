@@ -227,7 +227,7 @@ function override_node_options_form_alter(&$form, &$form_state, $form_id) {
     // Get a copy of the current node object.
     $node = $form['#node'];
 
-    // Add access to the 'Revision information: log message' field
+    // Add access to the 'Revision information: log message' field.
     $form['revision_information']['log']['#access'] = user_access('enter ' . $node->type . ' revision log entry') || user_access('enter all revision log entry');
 
     // Add access to the 'Revision information' fieldset.

@@ -13,7 +13,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
   /**
    * @var stdClass
    */
-  protected $normalUser;
+  protected $normal_user;
 
   /**
    * @var stdClass
@@ -37,7 +37,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
   public function setUp() {
     parent::setUp('override_node_options');
 
-    $this->normalUser = $this->drupalCreateUser(array('create page content', 'edit any page content'));
+    $this->normal_user = $this->drupalCreateUser(array('create page content', 'edit any page content'));
     $this->node = $this->drupalCreateNode();
   }
 
@@ -90,7 +90,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
    * Test the 'Authoring information' fieldset.
    */
   protected function testNodeOptions() {
-    $specificUser = $this->drupalCreateUser(array(
+    $specific_user = $this->drupalCreateUser(array(
       'create page content',
       'edit any page content',
       'override page published option',
@@ -99,7 +99,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
       'override page comment setting option',
     ));
 
-    $generalUser = $this->drupalCreateUser(array(
+    $general_user = $this->drupalCreateUser(array(
       'create page content',
       'edit any page content',
       'override all published option',
@@ -108,7 +108,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
       'override all comment setting option',
     ));
 
-    foreach (array($specificUser, $generalUser) as $account) {
+    foreach (array($specific_user, $general_user) as $account) {
       $this->drupalLogin($account);
 
       $fields = array(
@@ -121,7 +121,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
       $this->assertNodeFieldsUpdated($this->node, $fields);
     }
 
-    $this->drupalLogin($this->normalUser);
+    $this->drupalLogin($this->normal_user);
     $this->assertNodeFieldsNoAccess($this->node, array_keys($fields));
   }
 
@@ -154,7 +154,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
       $this->assertNodeFieldsUpdated($node, array('vid' => $node->vid + 1));
     }
 
-    $this->drupalLogin($this->normalUser);
+    $this->drupalLogin($this->normal_user);
     $this->assertNodeFieldsNoAccess($this->node, array_keys($fields));
   }
 
@@ -194,7 +194,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
       $this->assertNodeFieldsUpdated($this->node, array('uid' => 0, 'created' => $time));
     }
 
-    $this->drupalLogin($this->normalUser);
+    $this->drupalLogin($this->normal_user);
     $this->assertNodeFieldsNoAccess($this->node, array_keys($fields));
   }
 
