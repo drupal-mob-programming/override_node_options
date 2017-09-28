@@ -13,7 +13,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
   /**
    * @var stdClass
    */
-  protected $normal_user;
+  protected $normalUser;
 
   /**
    * @var stdClass
@@ -37,7 +37,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
   public function setUp() {
     parent::setUp('override_node_options');
 
-    $this->normal_user = $this->drupalCreateUser(array('create page content', 'edit any page content'));
+    $this->normalUser = $this->drupalCreateUser(array('create page content', 'edit any page content'));
     $this->node = $this->drupalCreateNode();
   }
 
@@ -121,7 +121,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
       $this->assertNodeFieldsUpdated($this->node, $fields);
     }
 
-    $this->drupalLogin($this->normal_user);
+    $this->drupalLogin($this->normalUser);
     $this->assertNodeFieldsNoAccess($this->node, array_keys($fields));
   }
 
@@ -154,7 +154,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
       $this->assertNodeFieldsUpdated($node, array('vid' => $node->vid + 1));
     }
 
-    $this->drupalLogin($this->normal_user);
+    $this->drupalLogin($this->normalUser);
     $this->assertNodeFieldsNoAccess($this->node, array_keys($fields));
   }
 
@@ -194,7 +194,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
       $this->assertNodeFieldsUpdated($this->node, array('uid' => 0, 'created' => $time));
     }
 
-    $this->drupalLogin($this->normal_user);
+    $this->drupalLogin($this->normalUser);
     $this->assertNodeFieldsNoAccess($this->node, array_keys($fields));
   }
 
