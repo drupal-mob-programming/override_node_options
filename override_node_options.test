@@ -129,19 +129,19 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
    * Test the 'Revision information' fieldset.
    */
   protected function testNodeRevisions() {
-    $specificUser = $this->drupalCreateUser(array(
+    $specific_user = $this->drupalCreateUser(array(
       'create page content',
       'edit any page content',
       'override page revision option',
     ));
 
-    $generalUser = $this->drupalCreateUser(array(
+    $general_user = $this->drupalCreateUser(array(
       'create page content',
       'edit any page content',
       'override all revision option',
     ));
 
-    foreach (array($specificUser, $generalUser) as $account) {
+    foreach (array($specific_user, $general_user) as $account) {
       $this->drupalLogin($account);
 
       // Ensure that we have the latest node data.
@@ -162,21 +162,21 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
    * Test the 'Authoring information' fieldset.
    */
   protected function testNodeAuthor() {
-    $specificUser = $this->drupalCreateUser(array(
+    $specific_user = $this->drupalCreateUser(array(
       'create page content',
       'edit any page content',
       'override page authored on option',
       'override page authored by option',
     ));
 
-    $generalUser = $this->drupalCreateUser(array(
+    $general_user = $this->drupalCreateUser(array(
       'create page content',
       'edit any page content',
       'override all authored on option',
       'override all authored by option',
     ));
 
-    foreach (array($specificUser, $generalUser) as $account) {
+    foreach (array($specific_user, $general_user) as $account) {
       $this->drupalLogin($account);
 
       $this->drupalPost('node/' . $this->node->nid . '/edit', array('name' => 'invalid-user'), t('Save'));
