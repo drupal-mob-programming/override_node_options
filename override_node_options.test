@@ -79,12 +79,12 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
    *   An array of form fields to check.
    */
   private function assertNodeFieldsNoAccess(stdClass $node, array $fields) {
-    $this->drupalGet('node/add/' . $node->type);
+    $this->drupalGet("node/add/{$node->type}");
     foreach ($fields as $field) {
       $this->assertNoFieldByName($field);
     }
 
-    $this->drupalGet('node/' . $this->node->nid . '/edit');
+    $this->drupalGet("node/{$this->node->nid}/edit");
     foreach ($fields as $field) {
       $this->assertNoFieldByName($field);
     }
@@ -121,7 +121,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
         'sticky' => (bool) !$this->node->sticky,
         'comment' => COMMENT_NODE_OPEN,
       );
-      $this->drupalPost('node/' . $this->node->nid . '/edit', $fields, t('Save'));
+      $this->drupalPost("node/{$this->node->nid}/edit", $fields, t('Save'));
       $this->assertNodeFieldsUpdated($this->node, $fields);
     }
 
@@ -154,7 +154,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
       $fields = array(
         'revision' => TRUE,
       );
-      $this->drupalPost('node/' . $node->nid . '/edit', $fields, t('Save'));
+      $this->drupalPost("node/{$node->nid}/edit", $fields, t('Save'));
       $this->assertNodeFieldsUpdated($node, array('vid' => $node->vid + 1));
     }
 
@@ -183,10 +183,10 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
     foreach (array($specific_user, $general_user) as $account) {
       $this->drupalLogin($account);
 
-      $this->drupalPost('node/' . $this->node->nid . '/edit', array('name' => 'invalid-user'), t('Save'));
+      $this->drupalPost("node/{$this->node->nid}/edit", array('name' => 'invalid-user'), t('Save'));
       $this->assertText('The username invalid-user does not exist.');
 
-      $this->drupalPost('node/' . $this->node->nid . '/edit', array('date' => 'invalid-date'), t('Save'));
+      $this->drupalPost("node/{$this->node->nid}/edit", array('date' => 'invalid-date'), t('Save'));
       $this->assertText('You have to specify a valid date.');
 
       $time = time() + 500;
@@ -194,7 +194,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
         'name' => '',
         'date' => format_date($time, 'custom', 'Y-m-d H:i:s O'),
       );
-      $this->drupalPost('node/' . $this->node->nid . '/edit', $fields, t('Save'));
+      $this->drupalPost("node/{$this->node->nid}/edit", $fields, t('Save'));
       $this->assertNodeFieldsUpdated($this->node, array('uid' => 0, 'created' => $time));
     }
 
@@ -213,7 +213,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
     $node = $this->drupalCreateNode();
 
     // Update the node.
-    $this->drupalPost(sprintf('node/%d/edit', $node->nid), array(), t('Save'));
+    $this->drupalPost("node/{$node->nid}/edit", array(), t('Save'));
 
     // Load a new instance of the node.
     $node2 = node_load($node->nid);
