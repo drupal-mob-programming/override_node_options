@@ -161,6 +161,8 @@ function override_node_options_settings_form_submit(&$form, &$form_state) {
   $role_names = user_roles();
   $revoke = array();
 
+  $alert = FALSE;
+
   if (!in_array('specific', $new_perms, TRUE) && in_array('specific', $old_perms, TRUE)) {
     $alert = TRUE;
     $permissions = array();
