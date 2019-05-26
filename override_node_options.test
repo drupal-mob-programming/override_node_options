@@ -13,14 +13,14 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
   /**
    * A standard user with basic permissions.
    *
-   * @var stdClass
+   * @var \stdClass
    */
   protected $normalUser;
 
   /**
    * A page node to test against.
    *
-   * @var stdClass
+   * @var \stdClass
    */
   protected $node;
 

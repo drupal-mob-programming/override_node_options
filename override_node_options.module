@@ -208,18 +208,23 @@ function override_node_options_settings_form_submit(&$form, &$form_state) {
 
   if ($alert) {
     if (user_access('administer permissions')) {
-      $arguments = array('!permissions' => l(t('the permissions page'), 'admin/config/people/permissions', array('fragment' => 'module-override_node_options')));
-      $message .= t(' Please visit !permissions and double check access.');
+      $arguments = array(
+        '!permissions' => l(
+          t('the permissions page'),
+          'admin/config/people/permissions',
+          array('fragment' => 'module-override_node_options')
+        )
+      );
+      $message .= t('Please visit !permissions and double check access.');
       $status = 'warning';
     }
     else {
-      $message .= t(' Please visit the permissions page and double check access.');
+      $message .= t('Please visit the permissions page and double check access.');
     }
   }
 
   drupal_set_message(t($message, $arguments), $status);
 }
-
 
 /**
  * Implements hook_form_alter().
