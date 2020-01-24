@@ -5,10 +5,12 @@
  * Unit tests for the override_node_options module.
  */
 
+namespace Drupal\override_node_options\Tests\Functional;
+
 /**
  * Defines a base class for testing the Override Node Options module.
  */
-class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
+class OverrideNodeOptionsTest extends \DrupalWebTestCase {
 
   /**
    * A standard user with basic permissions.
@@ -53,7 +55,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
    * @param array $fields
    *   An array of values to check equality, keyed by node object property.
    */
-  private function assertNodeFieldsUpdated(stdClass $node, array $fields) {
+  private function assertNodeFieldsUpdated(\stdClass $node, array $fields) {
     // Re-load the node from the database to make sure we have the current
     // values.
     $node = node_load($node->nid, NULL, TRUE);
@@ -78,7 +80,7 @@ class OverrideNodeOptionsTestCase extends DrupalWebTestCase {
    * @param array $fields
    *   An array of form fields to check.
    */
-  private function assertNodeFieldsNoAccess(stdClass $node, array $fields) {
+  private function assertNodeFieldsNoAccess(\stdClass $node, array $fields) {
     $this->drupalGet("node/add/{$node->type}");
     foreach ($fields as $field) {
       $this->assertNoFieldByName($field);
