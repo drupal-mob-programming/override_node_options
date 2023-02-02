@@ -239,16 +239,16 @@ function override_node_options_form_alter(&$form, &$form_state, $form_id) {
 
     // Add access to the 'Revision information' fieldset.
     $form['revision_information']['revision']['#access'] = user_access('override ' . $node->type . ' revision option') || user_access('override all revision option');
-    $form['revision_information']['#access'] = element_get_visible_children($form['revision_information']);
+    $form['revision_information']['#access'] = !empty(element_get_visible_children($form['revision_information']));
 
     // Add access to the 'Authoring information' fieldset.
     $form['author']['name']['#access'] = user_access('override ' . $node->type . ' authored by option') || user_access('override all authored by option');
     $form['author']['date']['#access'] = user_access('override ' . $node->type . ' authored on option') || user_access('override all authored on option');
     if (array_key_exists('#access', $form['author'])) {
-      $form['author']['#access'] |= element_get_visible_children($form['author']);
+      $form['author']['#access'] |= !empty(element_get_visible_children($form['author']));
     }
     else {
-      $form['author']['#access'] = element_get_visible_children($form['author']);
+      $form['author']['#access'] = !empty(element_get_visible_children($form['author']));
     }
 
     // Add access to the 'Publishing options' fieldset.
@@ -265,10 +265,10 @@ function override_node_options_form_alter(&$form, &$form_state, $form_id) {
     }
 
     if (array_key_exists('#access', $form['options'])) {
-      $form['options']['#access'] |= element_get_visible_children($form['options']);
+      $form['options']['#access'] |= !empty(element_get_visible_children($form['options']));
     }
     else {
-      $form['options']['#access'] = element_get_visible_children($form['options']);
+      $form['options']['#access'] = !empty(element_get_visible_children($form['options']));
     }
 
     // Add access to the 'Comment settings' fieldset.
