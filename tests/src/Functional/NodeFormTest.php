@@ -3,10 +3,10 @@
 namespace Drupal\Tests\override_node_options\Functional;
 
 use Drupal\Core\StringTranslation\StringTranslationTrait;
-use Drupal\Tests\BrowserTestBase;
 use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
 use Drupal\node\NodeInterface;
+use Drupal\Tests\BrowserTestBase;
 
 /**
  * Unit tests for the override_node_options module.
