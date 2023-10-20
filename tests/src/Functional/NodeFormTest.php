@@ -237,7 +237,7 @@ class NodeFormTest extends BrowserTestBase {
 
       $this->submitForm(['uid[0][target_id]' => 'invalid-user'], $this->t('Save'));
 
-      $this->assertSession()->pageTextContains('There are no entities matching "invalid-user".');
+      $this->assertSession()->pageTextContains('There are no users matching "invalid-user".');
 
       $this->submitForm(['created[0][value][date]' => 'invalid-date'], $this->t('Save'));
 
