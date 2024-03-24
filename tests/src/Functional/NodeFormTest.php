@@ -31,7 +31,7 @@ class NodeFormTest extends BrowserTestBase {
   /**
    * {@inheritdoc}
    */
-  public static $modules = ['override_node_options'];
+  protected static $modules = ['override_node_options'];
 
   /**
    * {@inheritdoc}
