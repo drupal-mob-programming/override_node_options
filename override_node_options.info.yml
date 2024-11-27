@@ -1,7 +1,7 @@
 name: Override Node Options
 description: Allow non-admins to override the default publishing options for nodes they can edit.
 type: module
-core_version_requirement: ^9 || ^10
+core_version_requirement: ^9 || ^10 || ^11
 package: Permissions
 configure: override_node_options.settings
 dependencies:
