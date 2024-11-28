@@ -3,6 +3,7 @@
 namespace Drupal\override_node_options;
 
 use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Drupal\Core\Entity\BundlePermissionHandlerTrait;
 use Drupal\node\Entity\NodeType;
 
 /**
@@ -10,6 +11,7 @@ use Drupal\node\Entity\NodeType;
  */
 class NodePermissions {
 
+  use BundlePermissionHandlerTrait;
   use StringTranslationTrait;
 
   /**
@@ -20,16 +22,17 @@ class NodePermissions {
    */
   public function nodeTypePermissions() {
     $permissions = [];
+    $specific_permission = [];
 
     if (\Drupal::config('override_node_options.settings')->get('general_permissions')) {
       $this->addGeneralPermissions($permissions);
     }
 
     if (\Drupal::config('override_node_options.settings')->get('specific_permissions')) {
-      $this->addSpecificPermissions($permissions);
+      $specific_permission = $this->generatePermissions(NodeType::loadMultiple(), [$this, 'addSpecificPermissions']);
     }
 
-    return $permissions;
+    return array_merge($permissions, $specific_permission);
   }
 
   /**
@@ -69,45 +72,41 @@ class NodePermissions {
   }
 
   /**
-   * Add node type specific permissions.
+   * Returns a list of node type specific permissions.
    *
-   * @param array $permissions
-   *   The permissions array, passed by reference.
+   * @param \Drupal\node\Entity\NodeType $type
+   *   The node type.
+   *
+   * @return array
+   *   An associative array of permission names and descriptions.
    */
-  private function addSpecificPermissions(array &$permissions) {
-    /** @var \Drupal\node\Entity\NodeType $node_type */
-    foreach (NodeType::loadMultiple() as $node_type) {
-      $type = $node_type->id();
-      $label = $node_type->label();
+  private function addSpecificPermissions(NodeType $node_type) {
+    $type = $node_type->id();
+    $label = $node_type->label();
 
-      $permissions["override $type published option"] = [
+    return [
+      "override $type published option" => [
         'title' => $this->t("Override %name published option.", ["%name" => $label]),
-      ];
-
-      $permissions["override $type promote to front page option"] = [
+      ],
+      "override $type promote to front page option" => [
         'title' => $this->t("Override %name promote to front page option.", ["%name" => $label]),
-      ];
-
-      $permissions["override $type sticky option"] = [
+      ],
+      "override $type sticky option" => [
         'title' => $this->t("Override %name sticky option.", ["%name" => $label]),
-      ];
-
-      $permissions["override $type revision option"] = [
+      ],
+      "override $type revision option" => [
         'title' => $this->t("Override %name revision option.", ["%name" => $label]),
-      ];
-
-      $permissions["enter $type revision log entry"] = [
+      ],
+      "enter $type revision log entry" => [
         'title' => $this->t("Enter %name revision log entry.", ["%name" => $label]),
-      ];
-
-      $permissions["override $type authored on option"] = [
+      ],
+      "override $type authored on option" => [
         'title' => $this->t("Override %name authored on option.", ["%name" => $label]),
-      ];
-
-      $permissions["override $type authored by option"] = [
+      ],
+      "override $type authored by option" => [
         'title' => $this->t("Override %name authored by option.", ["%name" => $label]),
-      ];
-    }
+      ],
+    ];
   }
 
 }
