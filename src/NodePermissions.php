@@ -2,15 +2,34 @@
 
 namespace Drupal\override_node_options;
 
+use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\node\Entity\NodeType;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides dynamic override permissions for nodes of different types.
  */
-class NodePermissions {
+class NodePermissions implements ContainerInjectionInterface {
 
   use StringTranslationTrait;
+
+  /**
+   * @var \Drupal\Core\Config\ConfigFactoryInterface
+   *   The config factory service.
+   */
+  protected $configFactory;
+
+  /**
+   * NodePermissions constructor.
+   *
+   * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
+   *   The config factory service.
+   */
+  public function __construct(ConfigFactoryInterface $config_factory) {
+    $this->configFactory = $config_factory;
+  }
 
   /**
    * Returns an array of additional permissions.
@@ -21,11 +40,11 @@ class NodePermissions {
   public function nodeTypePermissions() {
     $permissions = [];
 
-    if (\Drupal::config('override_node_options.settings')->get('general_permissions')) {
+    if ($this->configFactory->get('override_node_options.settings')->get('general_permissions')) {
       $this->addGeneralPermissions($permissions);
     }
 
-    if (\Drupal::config('override_node_options.settings')->get('specific_permissions')) {
+    if ($this->configFactory->get('override_node_options.settings')->get('specific_permissions')) {
       $this->addSpecificPermissions($permissions);
     }
 
@@ -108,6 +127,13 @@ class NodePermissions {
         'title' => $this->t("Override %name authored by option.", ["%name" => $label]),
       ];
     }
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container) {
+    return new static($container->get('config.factory'));
   }
 
 }

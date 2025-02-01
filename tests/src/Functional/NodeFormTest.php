@@ -79,7 +79,7 @@ class NodeFormTest extends BrowserTestBase {
 
     if ($vid) {
       $node = \Drupal::entityTypeManager()->getStorage('node')
-      ->loadRevision($vid);
+        ->loadRevision($vid);
     }
 
     foreach ($fields as $field => $value) {
@@ -89,7 +89,7 @@ class NodeFormTest extends BrowserTestBase {
         $this->t('Node :field was updated to :value, expected :expected.',
           [
             ':field' => $field,
-            ':value' => $node->get($field)->value,
+            ':value' => $node->get($field)->value ?? '',
             ':expected' => $value,
           ]
         )

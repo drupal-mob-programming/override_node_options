@@ -2,7 +2,7 @@
 
 The Override Node Options module allows permissions to be set to each field
 within the Authoring information and Publishing options fieldsets on the node
-add/edit form so that they can be configued by non-admin users.
+add/edit form so that they can be configured by non-admin users.
 
 For a full description of the module, visit the
 [Project Page](https://www.drupal.org/project/override_node_options).
