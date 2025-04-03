@@ -2,8 +2,8 @@
 
 namespace Drupal\override_node_options;
 
-use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\Entity\BundlePermissionHandlerTrait;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\node\Entity\NodeType;
 
 /**
@@ -74,7 +74,7 @@ class NodePermissions {
   /**
    * Returns a list of node type specific permissions.
    *
-   * @param \Drupal\node\Entity\NodeType $type
+   * @param \Drupal\node\Entity\NodeType $node_type
    *   The node type.
    *
    * @return array
