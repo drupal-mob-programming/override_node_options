@@ -56,8 +56,8 @@ class SettingsForm extends ConfigFormBase {
     parent::submitForm($form, $form_state);
 
     $this->config('override_node_options.settings')
-      ->set('general_permissions', $form_state->getValue('general_permissions'))
-      ->set('specific_permissions', $form_state->getValue('specific_permissions'))
+      ->set('general_permissions', (bool) $form_state->getValue('general_permissions'))
+      ->set('specific_permissions', (bool) $form_state->getValue('specific_permissions'))
       ->save(TRUE);
   }
 
